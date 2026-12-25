@@ -1,6 +1,20 @@
-# performance-optimizer
+<p align="center">
+  <img src="assets/banner.svg" alt="performance-optimizer: 注文APIのフレームグラフ(同縮尺)。変更前116 ms、変更後2.2 ms" width="100%">
+</p>
 
-[English](README.md)
+<p align="center">
+  <a href="https://github.com/Manojx2005/performance-optimizer/actions/workflows/test.yml"><img src="https://github.com/Manojx2005/performance-optimizer/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent_Skills-ff8c42" alt="Agent Skills format"></a>
+  <img src="https://img.shields.io/badge/python-3.8%2B-3776ab?logo=python&logoColor=white" alt="Python 3.8+">
+  <img src="https://img.shields.io/badge/dependencies-none-2ea043" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b949e" alt="MIT license"></a>
+</p>
+
+<h1 align="center">速くする。そして証明する。</h1>
+
+<p align="center"><a href="#インストール">インストール</a> · <a href="#使い方">使い方</a> · <a href="#内容">内容</a> · <a href="#注意">注意</a> · <a href="README.md">English</a></p>
+
+---
 
 AIコーディングエージェントに、ソフトウェアの高速化を「計測 → プロファイル → 最大のボトルネックを修正 → 効果を証明」の手順で行わせるスキルです。Webサイトから組み込みファームウェアまで対応し、必要に応じてマイクロ最適化まで行います。
 

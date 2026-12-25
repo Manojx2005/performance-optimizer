@@ -1,18 +1,35 @@
-# performance-optimizer
+<p align="center">
+  <img src="assets/banner.svg" alt="performance-optimizer: an orders API request drawn as flame graphs to scale, 116 ms before and 2.2 ms after" width="100%">
+</p>
 
-[日本語](README.ja.md)
+<p align="center">
+  <a href="https://github.com/Manojx2005/performance-optimizer/actions/workflows/test.yml"><img src="https://github.com/Manojx2005/performance-optimizer/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent_Skills-ff8c42" alt="Agent Skills format"></a>
+  <img src="https://img.shields.io/badge/python-3.8%2B-3776ab?logo=python&logoColor=white" alt="Python 3.8+">
+  <img src="https://img.shields.io/badge/dependencies-none-2ea043" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b949e" alt="MIT license"></a>
+</p>
 
-A skill that teaches AI coding agents to make software faster the way performance engineers do: measure, profile, fix the biggest thing, prove it, repeat. It covers everything from web pages to firmware, and goes down to micro-optimizations when you ask for them.
+<h1 align="center">Make it fast. Then prove it.</h1>
 
-It uses the open [Agent Skills](https://agentskills.io) format, so one folder works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, OpenCode and others.
+<p align="center">
+  A skill that teaches AI coding agents to speed up software the way performance engineers do.<br>
+  From a bare URL to firmware, down to micro-optimizations when you ask for them.
+</p>
 
-## Install
+<p align="center"><a href="#install">Install</a> · <a href="#use">Use</a> · <a href="#how-it-works">How it works</a> · <a href="#results-so-far">Results</a> · <a href="README.ja.md">日本語</a></p>
+
+---
 
 ```bash
 npx skills add Manojx2005/performance-optimizer
 ```
 
-Or copy `skills/performance-optimizer` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (most other agents).
+It uses the open [Agent Skills](https://agentskills.io) format, so one folder works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, OpenCode and others.
+
+## Install
+
+Run the command above, or copy `skills/performance-optimizer` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (most other agents).
 
 If your agent has no skills support, keep the folder in your repo and add this to `AGENTS.md`:
 
@@ -20,7 +37,29 @@ If your agent has no skills support, keep the folder in your repo and add this t
 
 ## Use
 
-Just ask: "this page is slow", "why is https://… so slow?", "optimize my API", "this loop misses its 1 ms deadline", "go exhaustive on this function".
+Just ask, in your own words:
+
+| You have | You say |
+|---|---|
+| 🌐 Only a link | "why is https://… so slow?" |
+| 🖥️ A web page | "this page is slow" |
+| 🔌 An API | "optimize my API" |
+| 📟 Firmware | "this loop misses its 1 ms deadline" |
+| 🔬 One hot function | "go exhaustive on this function" |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Define fast] --> B[Baseline] --> C[Find the limit] --> D[Profile] --> E[Rank by ceiling] --> F[Change one thing]
+    F --> G{Really faster?}
+    G -- yes --> H[Keep it]
+    G -- no --> I[Revert it]
+    H --> D
+    I --> E
+```
+
+It stops when the target is met, or when nothing left is worth doing. Every change needs a measurement before and after, and the output must stay the same.
 
 ## What is in it
 
@@ -41,16 +80,17 @@ python3 skills/performance-optimizer/scripts/bench.py ab "node old.js" "node new
 
 ## Results so far
 
-| Workload | Before | After |
-|---|---|---|
-| Orders API, Node + SQLite (p50) | 116 ms | 2.2 ms |
-| Python script making 80 API calls | 4.1 s | 0.48 s |
-| Search box, per keystroke, Chrome | 2,408 ms | 32 ms |
-| N-body simulation in C, one thread | 3.9 s | 0.075 s |
-| FIR filter, Cortex-M4F in QEMU (instructions) | ~4.9 M | ~11 k |
-| `python-tabulate`, 20,000 rows | 1x | 1.22x, its 339 tests still pass |
+| Workload | Before | After | Speedup |
+|---|--:|--:|--:|
+| Orders API, Node + SQLite (p50) | 116 ms | 2.2 ms | **53x** |
+| Python script making 80 API calls | 4.1 s | 0.48 s | **8.5x** |
+| Search box, per keystroke, Chrome | 2,408 ms | 32 ms | **75x** |
+| N-body simulation in C, one thread | 3.9 s | 0.075 s | **52x** |
+| FIR filter, Cortex-M4F in QEMU (instructions) | ~4.9 M | ~11 k | **~445x** |
+| `python-tabulate`, 20,000 rows, its 339 tests still pass | 1x | 1.22x | **1.22x** |
 
-The first five are small samples written for this repo (in `skills/performance-optimizer/evals`), with the kind of problems found in real code. The last is a real project. The author ran all of them with the skill, on one Linux machine, so treat them as examples rather than an independent benchmark. QEMU counts instructions, not real cycles.
+> [!NOTE]
+> The first five are small samples written for this repo (in `skills/performance-optimizer/evals`), with the kind of problems found in real code. The last is a real project. The author ran all of them with the skill, on one Linux machine, so treat them as examples rather than an independent benchmark. QEMU counts instructions, not real cycles.
 
 Mobile, desktop-app, game, hosted-platform (WordPress, Shopify) and third-party API guidance has not been tested on real projects yet. Reports are welcome, especially cases where the skill gave bad advice.
 
