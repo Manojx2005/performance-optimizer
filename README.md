@@ -20,16 +20,16 @@ If your agent has no skills support, keep the folder in your repo and add this t
 
 ## Use
 
-Just ask: "this page is slow", "optimize my API", "this loop misses its 1 ms deadline", "go exhaustive on this function".
+Just ask: "this page is slow", "why is https://… so slow?", "optimize my API", "this loop misses its 1 ms deadline", "go exhaustive on this function".
 
 ## What is in it
 
 | | |
 |---|---|
 | `SKILL.md` | The loop: define fast → baseline → find the limiting resource → profile → rank → change one thing → prove it |
-| `references/` | Profiling, web, backend, databases, mobile/desktop/games, embedded, infrastructure and AI apps, languages, micro-optimizations, unfamiliar codebases |
+| `references/` | Profiling, web, backend, databases, mobile/desktop/games, embedded, infrastructure and AI apps, languages, micro-optimizations, unfamiliar codebases, live URLs without the code (hosted platforms, other people's APIs) |
 | `scripts/flame.py` | Turns profiles into text an agent can read and an interactive flame graph for people. Reads V8, Chrome traces, folded stacks, speedscope, `perf script`, Go pprof traces. Diffs two profiles |
-| `scripts/bench.py` | A/B benchmark with confidence intervals. Says faster, slower, no meaningful change, or inconclusive |
+| `scripts/bench.py` | A/B benchmark with confidence intervals. Says faster, slower, no meaningful change, or inconclusive. `probe` measures any public URL gently: request phases, redirects, compression, cache headers |
 
 Both scripts are plain Python 3.8+ with no dependencies, and work without an agent:
 
@@ -52,7 +52,9 @@ python3 skills/performance-optimizer/scripts/bench.py ab "node old.js" "node new
 
 The first five are small samples written for this repo (in `skills/performance-optimizer/evals`), with the kind of problems found in real code. The last is a real project. The author ran all of them with the skill, on one Linux machine, so treat them as examples rather than an independent benchmark. QEMU counts instructions, not real cycles.
 
-Mobile, desktop-app and game guidance has not been tested on real projects yet. Reports are welcome, especially cases where the skill gave bad advice.
+Mobile, desktop-app, game, hosted-platform (WordPress, Shopify) and third-party API guidance has not been tested on real projects yet. Reports are welcome, especially cases where the skill gave bad advice.
+
+With only a URL, the skill audits and explains. It cannot fix a site you have no access to, and it will not load-test one.
 
 ## Contributing
 

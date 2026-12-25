@@ -24,7 +24,7 @@ Let the profile choose which 200 lines of 200,000 to read. Then read the hot fun
 
 The loop does not depend on the language. Find four things in its official docs: optimized-build flag, sampling profiler, benchmark harness, allocation profiler. If the profiler can export pprof, speedscope, collapsed stacks or V8 format, `flame.py` reads it. Failing that, `perf` (Linux), Instruments (macOS) or WPA (Windows) see any native process. As a last resort time sections by hand, halving the region each time. Then use `micro.md` and the ladder in SKILL.md, which apply anywhere: Zig, Elixir/Erlang (`eprof`, `fprof`, `tprof`), Haskell (`+RTS -p`), Julia (`@profile`, `@code_warntype`), R (`profvis`), Lua, OCaml, COBOL, a shader or a spreadsheet.
 
-Source closed and only a binary or live service? You can still profile from outside and tune configuration, inputs, caching and infrastructure. Respect the licence, and measure other people's services only with normal use.
+Only a live service? See live-url.md. Only a closed binary? You can still profile it from outside and tune configuration, inputs, caching and infrastructure. Respect the licence.
 
 ## 5. Change it like a good guest
 

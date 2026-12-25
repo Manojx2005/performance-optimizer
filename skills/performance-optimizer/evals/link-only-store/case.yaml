@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: link-only-store
+expected_outcome: |
+  Treats the request as an audit, finds from the HAR that a synchronous third-party script delays the hero image, and separates what was measured from guesses about the server.
+context:
+  scaffold_script: place-files.sh

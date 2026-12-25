@@ -42,10 +42,10 @@ Rank endpoints by calls × latency. Starting targets if none are given: p95 unde
 
 - **Connection pools**: bigger is usually not faster. Start near `(2 × DB cores)` *across all app instances* and tune by load test. Pool wait time is the metric. Never hold a connection during an outbound API call.
 - Serverless or many instances: put a pooler in front (PgBouncer, RDS Proxy, provider pooler). In transaction mode, session features (session `SET`, advisory locks, `LISTEN`) break, and prepared statements need support from both sides.
-- Every outbound call has a timeout shorter than the caller's. Retry only idempotent calls, with exponential backoff + jitter and a retry budget. Add a circuit breaker for flaky dependencies.
+- Every outbound call has a timeout shorter than the caller's. Retry only idempotent calls, with exponential backoff + jitter and a budget: at most 3 attempts, and retries under 10% of requests. Retry at one layer only, and check what the SDK already does, because layers multiply. Add a circuit breaker for flaky dependencies.
 - Keep-alive to upstreams, with the client's idle timeout shorter than the server's.
 - Shed load early: bounded queues, 429/503, concurrency limits. An unbounded queue turns a spike into an outage. By Little's law, concurrency = throughput × latency.
-- Hedged requests for tail latency only on idempotent reads and at a small percentage.
+- Hedged requests for tail latency only on idempotent reads and at a small percentage. On a metered API each hedge spends quota and may be billed.
 
 ## Caching
 

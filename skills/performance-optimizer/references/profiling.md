@@ -78,6 +78,8 @@ await browser.startTracing(page, { path: 'trace.json',
 await page.click('#slow-thing');        // measure the interaction, not only the load
 await browser.stopTracing();
 ```
+Electron 45+ `contentTracing` writes Perfetto protobuf, which `flame.py` does not read. Convert it first: `trace_processor convert json trace.perfetto-trace trace.json`.
+
 `flame.py` shows the JavaScript in a trace. Layout, style and paint appear as `Layout`, `UpdateLayoutTree` and `Paint` events, so sum their `dur` separately. For React use the DevTools Profiler, "why did this render?", or `react-scan`.
 
 Throttle to resemble real users (4x CPU, slow 4G). A developer laptop hides most problems.

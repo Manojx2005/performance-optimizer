@@ -1,10 +1,10 @@
 ---
 name: performance-optimizer
-description: Make any app or codebase faster, lighter or cheaper by measuring, profiling and proving each fix. Covers websites, APIs, backends, databases, mobile, desktop, games, embedded firmware and RTOS (組み込み), CLIs, builds, serverless, data and AI apps, and unfamiliar open-source repos, in any language. Uses flame graphs, traces, query plans, heap profiles, benchmarks and load tests, then goes down to micro-optimizations (allocations, cache lines, branches, SIMD, compiler flags). Use this skill whenever the user says something is slow, laggy, janky, heavy, misses a deadline, does not fit in flash or RAM, or eats CPU, memory, battery or money, or mentions optimize, speed up, performance, latency, throughput, FPS, Core Web Vitals, Lighthouse, bundle size, N+1, memory leak, cold start, profiling, flame graphs, 高速化, 最適化 or 重い, even if they never say "performance".
+description: Make anything on the internet or on your machine faster, lighter or cheaper by measuring, profiling and proving each fix. Works from code, a repo link, or only a URL. Covers live websites, WordPress/Shopify stores, APIs you own or merely call, backends, databases, mobile, desktop, games, embedded firmware and RTOS (組み込み), CLIs, builds, serverless, data and AI apps, in any language. Uses traces, flame graphs, query plans, benchmarks and load tests, down to micro-optimizations. Use this skill whenever the user says something is slow, laggy, janky, heavy, misses a deadline, does not fit in flash or RAM, or eats CPU, memory, battery or money, pastes a link and asks why it is slow, or mentions optimize, speed up, performance, latency, throughput, FPS, Core Web Vitals, Lighthouse, PageSpeed, bundle size, N+1, memory leak, cold start, profiling, 高速化, 最適化 or 重い, even if they never say "performance".
 license: MIT
 compatibility: Works in any agent that reads Agent Skills. Bundled scripts need Python 3.8+ (standard library only). Profilers are installed per platform as needed.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Performance Optimizer
@@ -15,9 +15,22 @@ Intuition about performance is wrong often enough that professionals do not rely
 
 `SKILL_DIR` below means the folder containing this file. On Windows use `python` or `py` where commands say `python3`.
 
+## Know what you were given
+
+What the user can change decides what you can deliver, whatever the technology:
+
+| You have | Start with |
+|---|---|
+| The code, running or runnable | The loop below |
+| A link to a repo or package | `references/unfamiliar-codebase.md`, then the loop |
+| Only a URL, a HAR or a trace: a live site, store or hosted service | `references/live-url.md` |
+| Code that calls someone else's API | The loop on the calling code, plus the API section of `references/live-url.md` |
+
+If the user can change nothing, the mode is audit, even when they said "fix it". Say so, and make the findings something the owner can act on.
+
 ## Pick the mode
 
-- **Fix it** (default): run the loop until the target is met or the remaining ideas stop paying.
+- **Fix it** (default when something can be changed): run the loop until the target is met or the remaining ideas stop paying.
 - **Audit only** ("review", "what's slow?"): do steps 1-4, report, change nothing.
 - **Exhaustive** ("every micro-optimization", "as fast as possible"): run the loop, then the micro pass in step 7. Still measured. Exhaustive means trying every idea on the hot path, not editing every line in the repo.
 
@@ -37,6 +50,8 @@ Get it running, confirm that the tests pass, then record numbers before touching
 python3 SKILL_DIR/scripts/bench.py run "node job.js" --save before.json          # any command
 python3 SKILL_DIR/scripts/bench.py http http://localhost:3000/api/orders --save before.json   # any endpoint
 ```
+
+For a remote page use `bench.py probe URL --save before.json`, which sends a few spaced requests. `http` is a load test, so it is refused for remote hosts unless the user has said that the server is theirs and may take the load.
 
 Capture the correct output too (a response body, file hash or row count) to compare after each fix. A "speedup" that quietly drops data is a bug.
 
@@ -120,6 +135,7 @@ Read `profiling.md` whenever you profile, plus only what matches the stack:
 | Working on | Read |
 |---|---|
 | Capturing or reading flame graphs, traces, heap profiles, load tests | `references/profiling.md` |
+| A live URL without its code, WordPress/Shopify/site builders, third-party APIs | `references/live-url.md` |
 | Websites, SPAs, React/Vue/Svelte, Core Web Vitals, bundles | `references/web.md` |
 | APIs, servers, caching, concurrency, queues, GraphQL, realtime | `references/backend.md` |
 | SQL, NoSQL, Redis, ORMs, indexes | `references/database.md` |
@@ -145,7 +161,7 @@ The references are checklists of candidates, not instructions to apply everythin
 ## Boundaries
 
 - Never remove security, validation, accessibility, durability or error handling for speed without asking. That covers auth checks, TLS, escaping, `fsync` and transaction isolation.
-- Load-test only systems the user controls, and ask before touching production: a load test, a profiler attach, or `EXPLAIN ANALYZE` on a write (it runs the write). For someone else's site, use ordinary page measurements such as Lighthouse and suggest fixes.
+- Load-test only systems the user controls, and ask before touching production: a load test, a profiler attach, or `EXPLAIN ANALYZE` on a write (it runs the write). For someone else's site, use ordinary page measurements such as Lighthouse and `bench.py probe`, and suggest fixes.
 - Ask before anything hard to undo or that costs money: schema migrations, new infrastructure, major dependency swaps, API contract changes. Prepare it and show the evidence.
 
 ## If you cannot run it
