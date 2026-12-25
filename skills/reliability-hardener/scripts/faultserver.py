@@ -22,7 +22,7 @@ Faults (combine freely):
 
 Listens on 127.0.0.1 only and never forwards anything. Standard library only. Python 3.8+.
 """
-import argparse, hashlib, json, math, os, random, re, sys, threading, time
+import argparse, hashlib, json, math, os, random, re, socketserver, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -184,6 +184,10 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 256
     allow_reuse_address = os.name != "nt"       # on Windows this would let two servers share one port
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)       # HTTPServer also looks up its own name, which can stall for many seconds on macOS
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, request, address):
         if not isinstance(sys.exc_info()[1], OSError):       # a client that gave up is normal here

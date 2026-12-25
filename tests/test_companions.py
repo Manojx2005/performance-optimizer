@@ -108,6 +108,13 @@ class Fault(Base):
     def report(self):
         return self.call("/__report")[1]
 
+    def test_start_does_no_name_lookup(self):
+        code = ("import socket, sys; sys.path.insert(0, sys.argv[1]); import faultserver as f\n"
+                "def no(*a): raise SystemExit('name lookup')\n"
+                "socket.getfqdn = no; f.Server(('127.0.0.1', 0), f.Handler).server_close()")
+        r = subprocess.run([sys.executable, "-B", "-c", code, os.path.dirname(FAULT)], stderr=subprocess.PIPE, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_routes_and_pages(self):
         self.serve()
         self.assertEqual(self.call("/r/7")[1], {"id": 7, "t": "r 7"})
