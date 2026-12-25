@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" role="img" aria-labelledby="t d">
+<title id="t">The optimization loop</title>
+<desc id="d">Define fast, baseline, find the limit, profile, rank by ceiling, change one thing, then ask whether it is really faster. If yes, keep it and profile again. If no, revert it and take the next idea.</desc>
+<defs>
+<marker id="g" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8b949e"/></marker>
+<marker id="y" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7ee787"/></marker>
+<marker id="n" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ff7b72"/></marker>
+</defs>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:17px;text-anchor:middle}.s{fill:#1b1009;font-weight:600}.l{stroke:#8b949e;stroke-width:2;fill:none}</style>
+<rect x="1" y="1" width="1198" height="224" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<rect x="32" y="34" width="140" height="68" rx="8" fill="#ffd166"/>
+<text x="102" y="63" class="s">Define</text><text x="102" y="86" class="s">fast</text>
+<path d="M174 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="198" y="34" width="140" height="68" rx="8" fill="#ffc04d"/>
+<text x="268" y="74" class="s">Baseline</text>
+<path d="M340 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="364" y="34" width="140" height="68" rx="8" fill="#ffb347"/>
+<text x="434" y="63" class="s">Find the</text><text x="434" y="86" class="s">limit</text>
+<path d="M506 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="530" y="34" width="140" height="68" rx="8" fill="#ff9d45"/>
+<text x="600" y="74" class="s">Profile</text>
+<path d="M672 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="696" y="34" width="140" height="68" rx="8" fill="#ff8c42"/>
+<text x="766" y="63" class="s">Rank by</text><text x="766" y="86" class="s">ceiling</text>
+<path d="M838 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="862" y="34" width="140" height="68" rx="8" fill="#ff6b35"/>
+<text x="932" y="63" class="s">Change</text><text x="932" y="86" class="s">one thing</text>
+<path d="M1004 68 h18" class="l" marker-end="url(#g)"/>
+<rect x="1028" y="34" width="140" height="68" rx="8" fill="#7ee787"/>
+<text x="1098" y="63" class="s">Really</text><text x="1098" y="86" class="s">faster?</text>
+<path d="M1072 104 V146 H766 V108" stroke="#ff7b72" stroke-width="2" fill="none" marker-end="url(#n)"/>
+<path d="M1124 104 V194 H600 V108" stroke="#7ee787" stroke-width="2" fill="none" marker-end="url(#y)"/>
+<rect x="800" y="134" width="238" height="24" fill="#0d1117"/><text x="919" y="152" fill="#ff7b72">no: revert, next idea</text>
+<rect x="706" y="182" width="316" height="24" fill="#0d1117"/><text x="864" y="200" fill="#7ee787">yes: keep it, profile again</text>
+</svg>

@@ -49,15 +49,9 @@ Just ask, in your own words:
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Define fast] --> B[Baseline] --> C[Find the limit] --> D[Profile] --> E[Rank by ceiling] --> F[Change one thing]
-    F --> G{Really faster?}
-    G -- yes --> H[Keep it]
-    G -- no --> I[Revert it]
-    H --> D
-    I --> E
-```
+<p align="center">
+  <img src="assets/loop.svg" alt="Define fast, baseline, find the limit, profile, rank by ceiling, change one thing. If it is really faster, keep it and profile again. If not, revert it and try the next idea." width="100%">
+</p>
 
 It stops when the target is met, or when nothing left is worth doing. Every change needs a measurement before and after, and the output must stay the same.
 
