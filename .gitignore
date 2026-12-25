@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.cpuprofile
+*.heapprofile
+*.elf
+*.map

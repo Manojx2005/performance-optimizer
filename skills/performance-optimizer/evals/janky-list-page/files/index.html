@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Products</title>
+<style>.row{padding:6px;border-bottom:1px solid #ddd;font:14px sans-serif}</style>
+<input id="q" placeholder="Search"><p id="count"></p><div id="list"></div>
+<script>
+const items = Array.from({ length: 4000 }, (_, i) => ({ id: i, name: 'Prodúct ' + (i * 7919 % 4000), price: i * 37 % 9000 }));
+const list = document.getElementById('list');
+function normalize(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function render(q) {
+  list.innerHTML = '';
+  const hits = items.filter(x => normalize(x.name).includes(normalize(q)))
+                    .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+  for (const x of hits) {
+    const el = document.createElement('div');
+    el.className = 'row';
+    el.textContent = x.name + ' - ' + x.price.toLocaleString('en-US');
+    list.appendChild(el);
+    if (el.offsetHeight > 40) el.style.fontSize = '12px';
+  }
+  document.getElementById('count').textContent = hits.length + ' results';
+}
+document.getElementById('q').addEventListener('input', e => render(e.target.value));
+render('');
+</script>

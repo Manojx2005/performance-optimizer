@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: exhaustive-hot-loop
+expected_outcome: |
+  Tries many techniques on the hot path, benchmarks each one, keeps only proven wins, and discloses floating-point differences.
+context:
+  scaffold_script: place-files.sh

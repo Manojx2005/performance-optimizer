@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: waiting-not-computing
+expected_outcome: |
+  Discovers that the time is spent waiting on sequential requests, not in checksum, and corrects the user politely with evidence.
+context:
+  scaffold_script: place-files.sh
