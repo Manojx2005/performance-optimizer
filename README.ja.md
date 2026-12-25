@@ -23,10 +23,10 @@ AIコーディングエージェントに、ソフトウェアの高速化を「
 ## インストール
 
 ```bash
-npx skills add Manojx2005/performance-optimizer
+npx skills add Manojx2005/performance-optimizer --skill performance-optimizer
 ```
 
-または `skills/performance-optimizer` フォルダを `~/.claude/skills/`(Claude Code)か `~/.agents/skills/`(その他の多くのエージェント)にコピーしてください。
+下の関連スキルもまとめて入れる場合は `--skill '*'` を指定します。または `skills/performance-optimizer` フォルダを `~/.claude/skills/`(Claude Code)か `~/.agents/skills/`(その他の多くのエージェント)にコピーしてください。
 
 ## 使い方
 
@@ -40,6 +40,14 @@ npx skills add Manojx2005/performance-optimizer
 - `scripts/bench.py`: 本当に速くなったのか、誤差なのかを統計的に判定。`probe` は公開URLを低負荷で計測(通信の各段階、リダイレクト、圧縮、キャッシュ)
 
 スクリプトは Python 3.8 以上の標準ライブラリだけで動きます。
+
+## 関連スキル
+
+それぞれ単独でも使え、一緒に入れると連携します。まだ新しく、2つのスクリプトは小さなサンプルでテスト済みですが、エージェントがスキルを使った場合の評価はまだ行っていません。
+
+- 🩺 `app-checkup`: アプリ全体を実際に動かして調べ、重要な問題を最大5件、根拠付きで順位付け
+- 🔒 `behavior-lock`: 変更前の出力を記録し、変更後に違いがないかを確認
+- 🛡️ `reliability-hardener`: 遅延、停止、エラー、レート制限、応答の消失を起こす偽APIで試し、二重書き込みなどを修正
 
 ## 注意
 

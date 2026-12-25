@@ -66,7 +66,7 @@ Read its rate-limit and best-practice pages first, because they outrank general 
 4. Overlap calls, with a limit, **only if the provider allows it**. GitHub asks for serial requests. Obey `Retry-After`, otherwise back off exponentially with jitter.
 5. Cache within the provider's terms, and move the call out of the user's way.
 
-Develop against a recorded or fake server, so that your tests do not spend the quota.
+Develop against a recorded or fake server, so that your tests do not spend the quota. Give it a realistic delay **and a rate limit**, or unlimited concurrency will look like a win. The `reliability-hardener` skill, if installed, has one.
 
 ## Safety
 

@@ -4,7 +4,7 @@ description: Make anything on the internet or on your machine faster, lighter or
 license: MIT
 compatibility: Works in any agent that reads Agent Skills. Bundled scripts need Python 3.8+ (standard library only). Profilers are installed per platform as needed.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Performance Optimizer
@@ -53,7 +53,7 @@ python3 SKILL_DIR/scripts/bench.py http http://localhost:3000/api/orders --save 
 
 For a remote page use `bench.py probe URL --save before.json`, which sends a few spaced requests. `http` is a load test, so it is refused for remote hosts unless the user has said that the server is theirs and may take the load.
 
-Capture the correct output too (a response body, file hash or row count) to compare after each fix. A "speedup" that quietly drops data is a bug.
+Capture the correct output too (a response body, file hash or row count) to compare after each fix. A "speedup" that quietly drops data is a bug. If the `behavior-lock` skill is installed, use it for this.
 
 ### 3. Find which resource is the limit
 

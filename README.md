@@ -22,14 +22,14 @@
 ---
 
 ```bash
-npx skills add Manojx2005/performance-optimizer
+npx skills add Manojx2005/performance-optimizer --skill performance-optimizer
 ```
 
 It uses the open [Agent Skills](https://agentskills.io) format, so one folder works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, OpenCode and others.
 
 ## Install
 
-Run the command above, or copy `skills/performance-optimizer` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (most other agents).
+Run the command above, use `--skill '*'` for this skill and its [companions](#companion-skills), or copy `skills/performance-optimizer` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (most other agents).
 
 If your agent has no skills support, keep the folder in your repo and add this to `AGENTS.md`:
 
@@ -71,6 +71,18 @@ node --cpu-prof --cpu-prof-name=cpu.cpuprofile app.js
 python3 skills/performance-optimizer/scripts/flame.py report cpu.cpuprofile
 python3 skills/performance-optimizer/scripts/bench.py ab "node old.js" "node new.js"
 ```
+
+## Companion skills
+
+Speed is one part of a good app. These three cover what usually goes wrong around it. Each works alone, and they use each other when installed.
+
+| Skill | Ask it | What it does |
+|---|---|---|
+| 🩺 `app-checkup` | "what should I improve in my app?" | Runs the app, ranks at most five problems with evidence, and passes each to the right skill |
+| 🔒 `behavior-lock` | "refactor this, but don't break anything" | Records real output before a change and shows every difference after it. `scripts/lock.py` |
+| 🛡️ `reliability-hardener` | "it freezes when the API is down" | Runs the app against a fake API that hangs, fails, limits or loses replies, and counts repeated writes. `scripts/faultserver.py` |
+
+They work best in this order: check up → lock → harden → optimize. They are new: the two scripts are tested on small samples, but no agent has been evaluated using these skills yet.
 
 ## Results so far
 
